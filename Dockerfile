@@ -1,6 +1,6 @@
 # Base images are pinned by digest, so a rebuild cannot silently pull different content. The tag stays in front
 # of the digest for readers and for Dependabot (docker ecosystem), which bumps tag and digest together.
-FROM ghcr.io/astral-sh/uv:0.11.28@sha256:0f36cb9361a3346885ca3677e3767016687b5a170c1a6b88465ec14aefec90aa AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 FROM python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
 
 COPY --from=uv /uv /bin/uv
